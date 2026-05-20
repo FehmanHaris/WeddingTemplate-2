@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Rizwan & Haseeba</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/main.css" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sacramento&family=Josefin+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="loader">
+      <div class="loader-content">R & H</div>
+    </div>
+    <!-- HERO -->
+    <section id="hero"></section>
+
+    <!-- COUPLE -->
+    <section id="couple"></section>
+    <a
+      href="https://www.google.com/calendar/render?action=TEMPLATE&text=The+Wedding+of+Rizwan+and+Haseeba&dates=20260608T140000Z/20260608T213000Z&details=Wedding+Invitation&location=Chennai"
+      class="calendar-btn"
+      target="_blank"
+    >
+      Save To Calendar
+    </a>
+
+    <!-- COUNTDOWN -->
+    <section id="countdown"></section>
+
+    <!-- EVENTS -->
+    <section id="events"></section>
+
+    <!-- GALLERY -->
+    <section id="gallery"></section>
+
+    <!-- WISHES -->
+    <section id="wishes"></section>
+
+    <!-- FOOTER -->
+    <section id="footer"></section>
+
+    <nav class="floating-nav">
+      <button data-scroll="#hero">Home</button>
+      <button data-scroll="#couple">Couple</button>
+      <button data-scroll="#events">Events</button>
+      <button data-scroll="#gallery">Gallery</button>
+      <button data-scroll="#wishes">Wishes</button>
+    </nav>
+
+    <button id="musicToggle" class="music-btn">♫</button>
+
+    <audio id="bgMusic" loop>
+      <source src="assets/audio/song.mp3" type="audio/mpeg" />
+    </audio>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- Core -->
+    <script src="js/core/app.js"></script>
+
+    <!-- Sections -->
+    <script src="js/sections/countdown.js"></script>
+    <script src="js/sections/gallery.js"></script>
+    <script src="js/sections/music.js"></script>
+    <script src="js/sections/wishes.js"></script>
+  </body>
+</html>

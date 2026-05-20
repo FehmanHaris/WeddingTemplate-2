@@ -1,0 +1,39 @@
+.wishes-section {
+  padding: var(--section-padding) 0;
+}
+
+.wish-form {
+  max-width: 700px;
+  margin: auto;
+}
+
+.wish-form input,
+.wish-form textarea {
+  width: 100%;
+  padding: 18px 20px;
+  margin-bottom: 20px;
+  border-radius: 15px;
+  background: white;
+  box-shadow: var(--shadow);
+}
+
+.wish-form textarea {
+  height: 160px;
+  resize: none;
+}
+
+.wish-form button {
+  padding: 16px 40px;
+  background: var(--primary-color);
+  color: white;
+  border-radius: 100px;
+  cursor: pointer;
+}
+
+.wish-card {
+  padding: 25px;
+  margin-top: 20px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}

@@ -1,0 +1,53 @@
+.hero-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: url("../../assets/images/hero.webp") center/cover;
+
+  overflow: hidden;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+
+  text-align: center;
+  color: white;
+}
+
+.hero-subtitle {
+  font-size: 1.4rem;
+  letter-spacing: 4px;
+  margin-bottom: 10px;
+}
+
+.hero-title {
+  font-size: clamp(4rem, 10vw, 8rem);
+  margin-bottom: 20px;
+}
+
+.hero-date {
+  font-size: 1.3rem;
+  margin-bottom: 40px;
+}
+
+.hero-btn {
+  padding: 16px 42px;
+  background: var(--primary-color);
+  color: white;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.hero-btn:hover {
+  transform: translateY(-3px);
+}

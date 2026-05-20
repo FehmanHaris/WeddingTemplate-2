@@ -1,0 +1,33 @@
+.countdown-section {
+  padding: var(--section-padding) 0;
+  background: white;
+}
+
+.countdown-wrapper {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+  margin-top: 50px;
+}
+
+.count-box {
+  padding: 40px 20px;
+  text-align: center;
+  background: var(--secondary-color);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+}
+
+.count-box span {
+  display: block;
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 700;
+  color: var(--primary-color);
+  margin-bottom: 10px;
+}
+
+@media (max-width: 768px) {
+  .countdown-wrapper {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

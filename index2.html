@@ -1,0 +1,2454 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Munavvir &amp; Hafeefa — Nikah Invitation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&amp;family=Cinzel:wght@400;600&amp;family=Lato:wght@300;400&amp;display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --cream: #f8f3ec;
+        --gold: #b8952a;
+        --gold-light: #d4af5a;
+        --gold-pale: #edd99a;
+        --deep: #1a1209;
+        --ink: #2c2416;
+        --sage: #5a6b5c;
+        --blush: #e8d5c4;
+        --parchment: #f2ead8;
+        --emerald: #2d4a3e;
+        --font-display: "Cinzel", serif;
+        --font-body: "Cormorant Garamond", serif;
+        --font-ui: "Lato", sans-serif;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--deep);
+        color: var(--cream);
+        font-family: var(--font-body);
+        overflow-x: hidden;
+        cursor: none;
+      }
+
+      /* Custom cursor */
+      .cursor {
+        position: fixed;
+        width: 8px;
+        height: 8px;
+        background: var(--gold);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9999;
+        transform: translate(-50%, -50%);
+        transition: transform 0.1s ease;
+        mix-blend-mode: difference;
+      }
+      .cursor-ring {
+        position: fixed;
+        width: 36px;
+        height: 36px;
+        border: 1px solid var(--gold-light);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9998;
+        transform: translate(-50%, -50%);
+        transition: all 0.15s ease;
+        opacity: 0.6;
+      }
+
+      /* ─── PRELOADER ─── */
+      #preloader {
+        position: fixed;
+        inset: 0;
+        background: var(--deep);
+        z-index: 9000;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2rem;
+      }
+      .preloader-emblem {
+        font-family: var(--font-display);
+        font-size: clamp(2rem, 5vw, 3rem);
+        letter-spacing: 0.3em;
+        color: var(--gold);
+        opacity: 0;
+        animation: fadeIn 1s 0.5s forwards;
+      }
+      .preloader-line {
+        width: 0;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--gold),
+          transparent
+        );
+        animation: expandLine 1.5s 0.8s forwards;
+      }
+      .preloader-sub {
+        font-family: var(--font-body);
+        font-style: italic;
+        font-size: 1rem;
+        color: var(--gold-pale);
+        letter-spacing: 0.2em;
+        opacity: 0;
+        animation: fadeIn 1s 1.5s forwards;
+      }
+      @keyframes expandLine {
+        to {
+          width: 200px;
+        }
+      }
+      @keyframes fadeIn {
+        to {
+          opacity: 1;
+        }
+      }
+      .preloader-exit {
+        animation: preloaderExit 0.8s forwards;
+      }
+      @keyframes preloaderExit {
+        to {
+          opacity: 0;
+          transform: scale(1.05);
+          pointer-events: none;
+        }
+      }
+
+      /* ─── ORNAMENTAL DIVIDER ─── */
+      .ornament {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        width: 100%;
+        max-width: 400px;
+        margin: 0 auto;
+      }
+      .ornament-line {
+        flex: 1;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, var(--gold));
+      }
+      .ornament-line.right {
+        background: linear-gradient(90deg, var(--gold), transparent);
+      }
+      .ornament-diamond {
+        width: 8px;
+        height: 8px;
+        background: var(--gold);
+        transform: rotate(45deg);
+        flex-shrink: 0;
+      }
+      .ornament-dot {
+        width: 4px;
+        height: 4px;
+        background: var(--gold-pale);
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+
+      /* ─── SECTION BASE ─── */
+      section {
+        position: relative;
+        overflow: hidden;
+      }
+
+      /* ─── HERO ─── */
+      #hero {
+        height: 100vh;
+        min-height: 700px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+      }
+      .hero-bg {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(
+            ellipse 80% 60% at 50% 0%,
+            rgba(184, 149, 42, 0.12) 0%,
+            transparent 70%
+          ),
+          radial-gradient(
+            ellipse 60% 80% at 20% 100%,
+            rgba(45, 74, 62, 0.2) 0%,
+            transparent 60%
+          ),
+          radial-gradient(
+            ellipse 50% 60% at 80% 80%,
+            rgba(184, 149, 42, 0.08) 0%,
+            transparent 60%
+          );
+      }
+
+      /* Arabesque geometric pattern */
+      .hero-pattern {
+        position: absolute;
+        inset: 0;
+        opacity: 0.04;
+        background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23B8952A' stroke-width='0.5'%3E%3Cpolygon points='60,10 110,35 110,85 60,110 10,85 10,35'/%3E%3Cpolygon points='60,25 95,42 95,78 60,95 25,78 25,42'/%3E%3Cpolygon points='60,40 80,50 80,70 60,80 40,70 40,50'/%3E%3Cline x1='60' y1='10' x2='60' y2='25'/%3E%3Cline x1='110' y1='35' x2='95' y2='42'/%3E%3Cline x1='110' y1='85' x2='95' y2='78'/%3E%3Cline x1='60' y1='110' x2='60' y2='95'/%3E%3Cline x1='10' y1='85' x2='25' y2='78'/%3E%3Cline x1='10' y1='35' x2='25' y2='42'/%3E%3C/g%3E%3C/svg%3E");
+        background-size: 120px 120px;
+      }
+
+      .hero-corner {
+        position: absolute;
+        width: 180px;
+        height: 180px;
+        opacity: 0.15;
+      }
+      .hero-corner svg {
+        width: 100%;
+        height: 100%;
+      }
+      .hero-corner.tl {
+        top: 20px;
+        left: 20px;
+      }
+      .hero-corner.tr {
+        top: 20px;
+        right: 20px;
+        transform: scaleX(-1);
+      }
+      .hero-corner.bl {
+        bottom: 20px;
+        left: 20px;
+        transform: scaleY(-1);
+      }
+      .hero-corner.br {
+        bottom: 20px;
+        right: 20px;
+        transform: scale(-1);
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        padding: 2rem;
+        max-width: 900px;
+      }
+
+      .hero-bismillah {
+        font-family: var(--font-body);
+        font-size: clamp(1.2rem, 3vw, 1.8rem);
+        color: var(--gold);
+        letter-spacing: 0.3em;
+        margin-bottom: 2.5rem;
+        opacity: 0;
+        animation: riseUp 1.2s 2.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      .hero-invite-text {
+        font-family: var(--font-ui);
+        font-size: 0.7rem;
+        letter-spacing: 0.4em;
+        text-transform: uppercase;
+        color: var(--gold-pale);
+        margin-bottom: 1.5rem;
+        opacity: 0;
+        animation: riseUp 1.2s 2.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      .hero-names {
+        font-family: var(--font-display);
+        font-size: clamp(3rem, 9vw, 7rem);
+        font-weight: 400;
+        line-height: 1.05;
+        color: var(--cream);
+        letter-spacing: 0.05em;
+        opacity: 0;
+        animation: riseUp 1.4s 3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      .hero-ampersand {
+        display: block;
+        font-family: var(--font-body);
+        font-style: italic;
+        font-size: clamp(2.5rem, 7vw, 5rem);
+        color: var(--gold);
+        line-height: 1.3;
+        font-weight: 300;
+      }
+
+      .hero-divider {
+        margin: 2rem auto;
+        opacity: 0;
+        animation: fadeIn 1s 3.5s forwards;
+      }
+
+      .hero-date-badge {
+        margin-top: 2rem;
+        opacity: 0;
+        animation: riseUp 1.2s 3.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+      .hero-date-badge span {
+        display: inline-block;
+        padding: 0.6rem 2rem;
+        border: 1px solid var(--gold);
+        font-family: var(--font-display);
+        font-size: 0.85rem;
+        letter-spacing: 0.25em;
+        color: var(--gold-light);
+        background: rgba(184, 149, 42, 0.06);
+      }
+
+      .hero-scroll-hint {
+        position: absolute;
+        bottom: 2.5rem;
+        left: 50%;
+        transform: translateX(-50%);
+        text-align: center;
+        opacity: 0;
+        animation: fadeIn 1s 4.5s forwards;
+      }
+      .hero-scroll-hint span {
+        display: block;
+        font-family: var(--font-ui);
+        font-size: 0.6rem;
+        letter-spacing: 0.35em;
+        text-transform: uppercase;
+        color: var(--gold-pale);
+        margin-bottom: 0.8rem;
+      }
+      .scroll-line {
+        width: 1px;
+        height: 60px;
+        background: linear-gradient(to bottom, var(--gold), transparent);
+        margin: 0 auto;
+        animation: scrollPulse 2s 4.5s ease-in-out infinite;
+      }
+      @keyframes scrollPulse {
+        0%,
+        100% {
+          opacity: 0.3;
+          transform: scaleY(1);
+        }
+        50% {
+          opacity: 1;
+          transform: scaleY(1.1);
+        }
+      }
+      @keyframes riseUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* ─── SECTION: COUPLE ─── */
+      #couple {
+        background: var(--parchment);
+        color: var(--ink);
+        padding: 8rem 2rem;
+      }
+      .couple-grid {
+        max-width: 900px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        gap: 3rem;
+        align-items: center;
+        margin-top: 4rem;
+      }
+      .person {
+        text-align: center;
+      }
+      .person-frame {
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        margin: 0 auto 1.5rem;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .person-frame-ring {
+        position: absolute;
+        inset: -12px;
+        border-radius: 50%;
+        border: 1px solid var(--gold);
+        animation: rotateRing 20s linear infinite;
+      }
+      .person-frame-ring::before {
+        content: "";
+        position: absolute;
+        top: -4px;
+        left: 50%;
+        width: 8px;
+        height: 8px;
+        background: var(--gold);
+        border-radius: 50%;
+        transform: translateX(-50%);
+      }
+      @keyframes rotateRing {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .person-monogram {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--emerald), #1a2e24);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-display);
+        font-size: 3rem;
+        color: var(--gold);
+        letter-spacing: 0.05em;
+      }
+      .person-monogram.bride {
+        background: linear-gradient(135deg, #7a5c4a, #4a3328);
+      }
+      .person-name {
+        font-family: var(--font-display);
+        font-size: clamp(1.3rem, 3vw, 1.8rem);
+        font-weight: 600;
+        color: var(--ink);
+        margin-bottom: 0.4rem;
+      }
+      .person-degree {
+        font-family: var(--font-body);
+        font-style: italic;
+        font-size: 1rem;
+        color: var(--sage);
+      }
+      .couple-divider {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .couple-and {
+        font-family: var(--font-body);
+        font-style: italic;
+        font-size: 3rem;
+        color: var(--gold);
+        font-weight: 300;
+      }
+      .section-label {
+        font-family: var(--font-ui);
+        font-size: 0.65rem;
+        letter-spacing: 0.4em;
+        text-transform: uppercase;
+        color: var(--gold);
+        text-align: center;
+        margin-bottom: 1rem;
+      }
+      .section-title {
+        font-family: var(--font-display);
+        font-size: clamp(1.8rem, 4vw, 2.8rem);
+        text-align: center;
+        font-weight: 400;
+        color: var(--ink);
+      }
+
+      /* ─── SECTION: COUNTDOWN ─── */
+      #countdown-section {
+        background: var(--deep);
+        padding: 8rem 2rem;
+        text-align: center;
+        position: relative;
+      }
+      .countdown-bg-orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(80px);
+        pointer-events: none;
+      }
+      .orb1 {
+        width: 500px;
+        height: 500px;
+        background: rgba(184, 149, 42, 0.06);
+        top: -100px;
+        left: -100px;
+      }
+      .orb2 {
+        width: 400px;
+        height: 400px;
+        background: rgba(45, 74, 62, 0.12);
+        bottom: -80px;
+        right: -80px;
+      }
+
+      #countdown-section .section-title {
+        color: var(--cream);
+        margin: 1.5rem 0 1rem;
+      }
+      .countdown-sub {
+        font-family: var(--font-body);
+        font-style: italic;
+        font-size: 1.1rem;
+        color: var(--gold-pale);
+        margin-bottom: 4rem;
+      }
+      .countdown-grid {
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+        flex-wrap: wrap;
+        margin: 0 auto;
+        max-width: 700px;
+      }
+      .countdown-item {
+        min-width: 130px;
+        position: relative;
+      }
+      .countdown-box {
+        background: rgba(184, 149, 42, 0.06);
+        border: 1px solid rgba(184, 149, 42, 0.3);
+        padding: 2rem 1.5rem 1.5rem;
+        position: relative;
+        overflow: hidden;
+      }
+      .countdown-box::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--gold),
+          transparent
+        );
+      }
+      .countdown-number {
+        font-family: var(--font-display);
+        font-size: clamp(2.5rem, 6vw, 4rem);
+        font-weight: 400;
+        color: var(--gold-light);
+        line-height: 1;
+        display: block;
+      }
+      .countdown-label {
+        font-family: var(--font-ui);
+        font-size: 0.6rem;
+        letter-spacing: 0.35em;
+        text-transform: uppercase;
+        color: var(--gold-pale);
+        margin-top: 0.75rem;
+        display: block;
+      }
+      .countdown-corner {
+        position: absolute;
+        width: 14px;
+        height: 14px;
+      }
+      .countdown-corner.tl {
+        top: -1px;
+        left: -1px;
+        border-top: 2px solid var(--gold);
+        border-left: 2px solid var(--gold);
+      }
+      .countdown-corner.tr {
+        top: -1px;
+        right: -1px;
+        border-top: 2px solid var(--gold);
+        border-right: 2px solid var(--gold);
+      }
+      .countdown-corner.bl {
+        bottom: -1px;
+        left: -1px;
+        border-bottom: 2px solid var(--gold);
+        border-left: 2px solid var(--gold);
+      }
+      .countdown-corner.br {
+        bottom: -1px;
+        right: -1px;
+        border-bottom: 2px solid var(--gold);
+        border-right: 2px solid var(--gold);
+      }
+
+      /* ─── SECTION: EVENT DETAILS ─── */
+      #details {
+        background: var(--cream);
+        color: var(--ink);
+        padding: 8rem 2rem;
+      }
+      .details-grid {
+        max-width: 1000px;
+        margin: 4rem auto 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3px;
+        background: rgba(184, 149, 42, 0.2);
+      }
+      .detail-card {
+        background: var(--cream);
+        padding: 3.5rem 2.5rem;
+        position: relative;
+      }
+      .detail-card::before {
+        content: "";
+        position: absolute;
+        top: 2rem;
+        left: 2.5rem;
+        width: 40px;
+        height: 1px;
+        background: var(--gold);
+      }
+      .detail-icon {
+        font-size: 1.5rem;
+        margin-bottom: 1.5rem;
+        display: block;
+        opacity: 0.6;
+      }
+      .detail-type {
+        font-family: var(--font-ui);
+        font-size: 0.6rem;
+        letter-spacing: 0.4em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 0.8rem;
+      }
+      .detail-title {
+        font-family: var(--font-display);
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: var(--ink);
+        margin-bottom: 1.2rem;
+      }
+      .detail-info {
+        font-family: var(--font-body);
+        font-size: 1.1rem;
+        line-height: 1.9;
+        color: #4a3c2e;
+      }
+      .detail-info strong {
+        font-weight: 600;
+        color: var(--ink);
+      }
+      .detail-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-top: 1.5rem;
+        font-family: var(--font-ui);
+        font-size: 0.7rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--gold);
+        text-decoration: none;
+        border-bottom: 1px solid rgba(184, 149, 42, 0.3);
+        padding-bottom: 0.2rem;
+        transition: all 0.3s;
+      }
+      .detail-link:hover {
+        color: var(--ink);
+        border-color: var(--ink);
+      }
+
+      /* ─── SECTION: ISLAMIC DETAILS ─── */
+      #islamic {
+        background: var(--emerald);
+        color: var(--cream);
+        padding: 7rem 2rem;
+        text-align: center;
+      }
+      #islamic .section-label {
+        color: var(--gold-pale);
+      }
+      #islamic .section-title {
+        color: var(--cream);
+        margin: 1rem 0 2rem;
+      }
+      .hijri-date {
+        font-family: var(--font-display);
+        font-size: clamp(1.2rem, 3vw, 1.8rem);
+        color: var(--gold-light);
+        letter-spacing: 0.1em;
+        margin: 2rem 0;
+      }
+      .ayah-container {
+        max-width: 600px;
+        margin: 3rem auto;
+        padding: 2.5rem;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        position: relative;
+      }
+      .ayah-container::before,
+      .ayah-container::after {
+        content: "";
+        position: absolute;
+        width: 30px;
+        height: 30px;
+      }
+      .ayah-container::before {
+        top: -1px;
+        left: -1px;
+        border-top: 2px solid var(--gold);
+        border-left: 2px solid var(--gold);
+      }
+      .ayah-container::after {
+        bottom: -1px;
+        right: -1px;
+        border-bottom: 2px solid var(--gold);
+        border-right: 2px solid var(--gold);
+      }
+      .ayah-text {
+        font-family: var(--font-body);
+        font-style: italic;
+        font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+        line-height: 1.9;
+        color: rgba(248, 243, 236, 0.85);
+        margin-bottom: 1rem;
+      }
+      .ayah-ref {
+        font-family: var(--font-ui);
+        font-size: 0.7rem;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--gold-pale);
+      }
+
+      /* ─── SECTION: GALLERY MOSAIC ─── */
+      #gallery {
+        background: var(--deep);
+        padding: 8rem 2rem;
+      }
+      #gallery .section-label {
+        text-align: center;
+      }
+      #gallery .section-title {
+        color: var(--cream);
+        text-align: center;
+        margin: 1rem 0 4rem;
+      }
+      .mosaic {
+        max-width: 1000px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: repeat(2, 220px);
+        gap: 3px;
+      }
+      .mosaic-item {
+        position: relative;
+        overflow: hidden;
+        background: rgba(184, 149, 42, 0.06);
+        border: 1px solid rgba(184, 149, 42, 0.08);
+      }
+      .mosaic-item:first-child {
+        grid-row: span 2;
+      }
+      .mosaic-inner {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-display);
+        color: rgba(184, 149, 42, 0.3);
+        font-size: 3rem;
+        position: relative;
+      }
+      /* Decorative abstract shapes for each mosaic item */
+      .mosaic-shape {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .mosaic-caption {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 1.5rem;
+        background: linear-gradient(to top, rgba(26, 18, 9, 0.9), transparent);
+        font-family: var(--font-body);
+        font-style: italic;
+        font-size: 1rem;
+        color: var(--cream);
+        opacity: 0;
+        transform: translateY(10px);
+        transition: all 0.4s;
+      }
+      .mosaic-item:hover .mosaic-caption {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* ─── SECTION: RSVP / INVITATION ─── */
+      #invitation {
+        background: var(--parchment);
+        padding: 8rem 2rem;
+        text-align: center;
+      }
+      .invitation-card {
+        max-width: 680px;
+        margin: 0 auto;
+        background: var(--cream);
+        border: 1px solid rgba(184, 149, 42, 0.3);
+        padding: 4rem;
+        position: relative;
+      }
+      .invitation-card::before {
+        content: "";
+        position: absolute;
+        inset: 12px;
+        border: 1px solid rgba(184, 149, 42, 0.15);
+        pointer-events: none;
+      }
+      .invitation-text {
+        font-family: var(--font-body);
+        font-size: 1.2rem;
+        line-height: 2;
+        color: var(--ink);
+        font-style: italic;
+        margin: 2rem 0;
+      }
+      .invitation-family {
+        font-family: var(--font-display);
+        font-size: 1rem;
+        letter-spacing: 0.1em;
+        color: var(--gold);
+        margin-top: 1.5rem;
+      }
+
+      /* ─── FOOTER ─── */
+      footer {
+        background: var(--deep);
+        border-top: 1px solid rgba(184, 149, 42, 0.15);
+        padding: 3rem 2rem;
+        text-align: center;
+      }
+      .footer-names {
+        font-family: var(--font-display);
+        font-size: 1.2rem;
+        color: var(--gold);
+        letter-spacing: 0.2em;
+        margin-bottom: 1rem;
+      }
+      .footer-date {
+        font-family: var(--font-body);
+        font-style: italic;
+        color: var(--gold-pale);
+        font-size: 0.95rem;
+      }
+      .footer-divider {
+        width: 1px;
+        height: 40px;
+        background: rgba(184, 149, 42, 0.3);
+        margin: 1.5rem auto;
+      }
+      .footer-wish {
+        font-family: var(--font-body);
+        font-style: italic;
+        font-size: 0.9rem;
+        color: rgba(248, 243, 236, 0.4);
+      }
+
+      /* ─── SCROLL REVEAL ─── */
+      .reveal {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .reveal-delay-1 {
+        transition-delay: 0.1s;
+      }
+      .reveal-delay-2 {
+        transition-delay: 0.2s;
+      }
+      .reveal-delay-3 {
+        transition-delay: 0.35s;
+      }
+      .reveal-delay-4 {
+        transition-delay: 0.5s;
+      }
+
+      /* ─── PARTICLE FIELD ─── */
+      #particles {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        overflow: hidden;
+      }
+      .particle {
+        position: absolute;
+        width: 2px;
+        height: 2px;
+        background: var(--gold);
+        border-radius: 50%;
+        opacity: 0;
+        animation: particleDrift var(--dur, 8s) var(--delay, 0s) ease-in-out
+          infinite;
+      }
+      @keyframes particleDrift {
+        0% {
+          opacity: 0;
+          transform: translateY(0) translateX(0);
+        }
+        10% {
+          opacity: var(--opacity, 0.3);
+        }
+        90% {
+          opacity: var(--opacity, 0.3);
+        }
+        100% {
+          opacity: 0;
+          transform: translateY(-100px) translateX(var(--drift, 20px));
+        }
+      }
+
+      /* ─── RESPONSIVE ─── */
+      @media (max-width: 768px) {
+        .couple-grid {
+          grid-template-columns: 1fr;
+          text-align: center;
+        }
+        .couple-divider {
+          flex-direction: row;
+          justify-content: center;
+        }
+        .details-grid {
+          grid-template-columns: 1fr;
+        }
+        .mosaic {
+          grid-template-columns: 1fr 1fr;
+        }
+        .mosaic-item:first-child {
+          grid-row: span 1;
+          grid-column: span 2;
+        }
+        .countdown-grid {
+          gap: 1rem;
+        }
+        .countdown-item {
+          min-width: 100px;
+        }
+        .invitation-card {
+          padding: 2.5rem 1.5rem;
+        }
+        .invitation-card::before {
+          inset: 8px;
+        }
+        .hero-corner {
+          width: 100px;
+          height: 100px;
+        }
+        [style*="grid-column: span 2"] {
+          grid-column: span 1 !important;
+        }
+      }
+      @media (max-width: 600px) {
+        .countdown-grid {
+          gap: 0.8rem;
+        }
+        .countdown-item {
+          min-width: 80px;
+        }
+        .footer-date {
+          font-size: 0.8rem;
+        }
+      }
+      @media (max-width: 480px) {
+        .hero-names {
+          font-size: clamp(2.2rem, 12vw, 3rem);
+        }
+        .hero-corner {
+          width: 60px;
+          height: 60px;
+        }
+        .hero-corner.tl {
+          top: 10px;
+          left: 10px;
+        }
+        .hero-corner.tr {
+          top: 10px;
+          right: 10px;
+        }
+        .hero-corner.bl {
+          bottom: 10px;
+          left: 10px;
+        }
+        .hero-corner.br {
+          bottom: 10px;
+          right: 10px;
+        }
+        .person-frame {
+          width: 150px;
+          height: 150px;
+        }
+        .countdown-item {
+          min-width: 70px;
+        }
+        .countdown-box {
+          padding: 1.2rem 0.8rem 1rem;
+        }
+        .countdown-number {
+          font-size: 2rem;
+        }
+        .countdown-grid {
+          gap: 0.6rem;
+        }
+        .invitation-card {
+          padding: 2rem 1rem;
+        }
+        .invitation-card::before {
+          inset: 6px;
+        }
+        .detail-card {
+          padding: 2rem 1.5rem;
+        }
+        .mosaic {
+          grid-template-columns: 1fr;
+        }
+        .mosaic-item:first-child {
+          grid-column: span 1;
+        }
+        #couple,
+        #countdown-section,
+        #details,
+        #gallery,
+        #invitation,
+        #islamic {
+          padding: 5rem 1rem;
+        }
+        .couple-grid {
+          gap: 2rem;
+        }
+        .section-title {
+          font-size: clamp(1.4rem, 6vw, 2rem);
+        }
+        .details-grid {
+          gap: 3px;
+        }
+        [style*="grid-column: span 2"] {
+          grid-column: span 1 !important;
+        }
+        .person-degree {
+          font-size: 0.82rem !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Custom cursor -->
+    <div class="cursor" id="cursor" style="left: 420px; top: 47px"></div>
+    <div
+      class="cursor-ring"
+      id="cursorRing"
+      style="left: 420px; top: 47px"
+    ></div>
+
+    <!-- Particle field -->
+    <div id="particles">
+      <div
+        class="particle"
+        style="
+          left: 51.2739%;
+          bottom: 5.70775%;
+          --dur: 12.447230463071836s;
+          --delay: 7.277644595344469s;
+          --opacity: 0.33702649584490785;
+          --drift: -3.8609886308013386px;
+          width: 2px;
+          height: 2px;
+        "
+      ></div>
+      <div
+        class="particle"
+        style="
+          left: 38.9995%;
+          bottom: 18.9823%;
+          --dur: 13.802441950900487s;
+          --delay: 0.2462423979532966s;
+          --opacity: 0.3278285072066842;
+          --drift: 29.135634092745853px;
+          width: 2px;
+          height: 3px;
+        "
+      ></div>
+      <div
+        class="particle"
+        style="
+          left: 34.8985%;
+          bottom: 21.1711%;
+          --dur: 14.286328866676104s;
+          --delay: 4.753272502254902s;
+          --opacity: 0.18117593651610225;
+          --drift: -19.846183514086594px;
+          width: 3px;
+          height: 2px;
+        "
+      ></div>
+      <div
+        class="particle"
+        style="
+          left: 83.5089%;
+          bottom: 19.7343%;
+          --dur: 10.986359257229905s;
+          --delay: 2.463241131256761s;
+          --opacity: 0.34609664325614187;
+          --drift: 5.634777018300561px;
+          width: 2px;
+          height: 2px;
+        "
+      ></div>
+      <div
+        class="particle"
+        style="
+          left: 31.8306%;
+          bottom: 6.45557%;
+          --dur: 8.466839722235676s;
+          --delay: 7.403426272684606s;
+          --opacity: 0.2187495994358681;
+          --drift: 13.528238414738533px;
+          width: 2px;
+          height: 3px;
+        "
+      ></div>
+      <div
+        class="particle"
+        style="
+          left: 28.2535%;
+          bottom: 29.2728%;
+          --dur: 12.5543090844041s;
+          --delay: 5.883939811232196s;
+          --opacity: 0.18071518808415693;
+          --drift: 6.879396429437559px;
+          width: 2px;
+          height: 3px;
+        "
+      ></div>
+      <div
+        class="particle"
+        style="
+          left: 72.8765%;
+          bottom: 18.2264%;
+          --dur: 15.356428461072277s;
+          --delay: 1.1084232906831675s;
+          --opacity: 0.2993654621525456;
+          --drift: -21.601213303162552px;
+          width: 2px;
+          height: 2px;
+        "
+      ></div>
+      <div
+        class="particle"
+        style="
+          left: 44.0266%;
+          bottom: 7.19852%;
+          --dur: 11.458229477562586s;
+          --delay: 5.343687637508872s;
+          --opacity: 0.2172441962748438;
+          --drift: -27.032119618449954px;
+          width: 2px;
+          height: 2px;
+        "
+      ></div>
+      <div
+        class="particle"
+        style="
+          left: 96.6447%;
+          bottom: 24.131%;
+          --dur: 6.722617786269165s;
+          --delay: 4.054918515773743s;
+          --opacity: 0.23822897898474188;
+          --drift: 11.128738983950306px;
+          width: 2px;
+          height: 2px;
+        "
+      ></div>
+      <div
+        class="particle"
+        style="
+          left: 78.1744%;
+          bottom: 3.82616%;
+          --dur: 7.531226864404314s;
+          --delay: 2.7705828616757433s;
+          --opacity: 0.10813661825649296;
+          --drift: -28.96535629210082px;
+          width: 2px;
+          height: 3px;
+        "
+      ></div>
+      <div
+        class="particle"
+        style="
+          left: 72.6973%;
+          bottom: 3.64887%;
+          --dur: 7.8097379383400956s;
+          --delay: 3.5362120793387453s;
+          --opacity: 0.2850540792090293;
+          --drift: -29.115659383278103px;
+          width: 3px;
+          height: 3px;
+        "
+      ></div>
+      <div
+        class="particle"
+        style="
+          left: 40.9752%;
+          bottom: 14.7028%;
+          --dur: 7.681012002363708s;
+          --delay: 7.876309802996499s;
+          --opacity: 0.27943960814997354;
+          --drift: 14.272942467809248px;
+          width: 2px;
+          height: 2px;
+        "
+      ></div>
+      <div
+        class="particle"
+        style="
+          left: 16.4456%;
+          bottom: 25.8612%;
+          --dur: 13.586715294174892s;
+          --delay: 1.8047091526851338s;
+          --opacity: 0.1413540847001183;
+          --drift: -22.766368885656473px;
+          width: 2px;
+          height: 3px;
+        "
+      ></div>
+      <div
+        class="particle"
+        style="
+          left: 83.6016%;
+          bottom: 10.4738%;
+          --dur: 9.676534380002874s;
+          --delay: 1.8276682413123604s;
+          --opacity: 0.14667875817660672;
+          --drift: -24.02702014411722px;
+          width: 2px;
+          height: 3px;
+        "
+      ></div>
+      <div
+        class="particle"
+        style="
+          left: 89.5872%;
+          bottom: 16.7763%;
+          --dur: 13.103633973857669s;
+          --delay: 0.010204175980113916s;
+          --opacity: 0.11107341760247225;
+          --drift: -1.3412158396239127px;
+          width: 2px;
+          height: 2px;
+        "
+      ></div>
+      <div
+        class="particle"
+        style="
+          left: 72.417%;
+          bottom: 28.9993%;
+          --dur: 10.493394768997984s;
+          --delay: 3.376660292805515s;
+          --opacity: 0.23485063042991777;
+          --drift: 7.87069192083975px;
+          width: 2px;
+          height: 3px;
+        "
+      ></div>
+      <div
+        class="particle"
+        style="
+          left: 87.8307%;
+          bottom: 24.837%;
+          --dur: 11.210613970778162s;
+          --delay: 0.3677707703013162s;
+          --opacity: 0.1696850343352258;
+          --drift: -16.05815648119379px;
+          width: 2px;
+          height: 2px;
+        "
+      ></div>
+      <div
+        class="particle"
+        style="
+          left: 66.8971%;
+          bottom: 7.88215%;
+          --dur: 8.160880415210041s;
+          --delay: 3.651601311893704s;
+          --opacity: 0.25288546203669005;
+          --drift: -20.724127289134127px;
+          width: 3px;
+          height: 3px;
+        "
+      ></div>
+      <div
+        class="particle"
+        style="
+          left: 42.9488%;
+          bottom: 7.67334%;
+          --dur: 10.768062078080947s;
+          --delay: 1.7457866243749445s;
+          --opacity: 0.18335946587201207;
+          --drift: 14.248735024762924px;
+          width: 2px;
+          height: 2px;
+        "
+      ></div>
+      <div
+        class="particle"
+        style="
+          left: 39.1329%;
+          bottom: 9.26444%;
+          --dur: 11.234885638875092s;
+          --delay: 7.797432189572095s;
+          --opacity: 0.30744656388504654;
+          --drift: -0.9377817132353461px;
+          width: 2px;
+          height: 2px;
+        "
+      ></div>
+      <div
+        class="particle"
+        style="
+          left: 67.8888%;
+          bottom: 11.8773%;
+          --dur: 9.539795423563593s;
+          --delay: 1.6777470086752055s;
+          --opacity: 0.13207384675333922;
+          --drift: 0.15611480419120305px;
+          width: 3px;
+          height: 2px;
+        "
+      ></div>
+      <div
+        class="particle"
+        style="
+          left: 70.0573%;
+          bottom: 18.1813%;
+          --dur: 12.03545043040797s;
+          --delay: 7.655961060413676s;
+          --opacity: 0.1699773152410951;
+          --drift: -11.124679961798341px;
+          width: 3px;
+          height: 2px;
+        "
+      ></div>
+      <div
+        class="particle"
+        style="
+          left: 32.1027%;
+          bottom: 27.0781%;
+          --dur: 14.502971796941022s;
+          --delay: 6.199689195528397s;
+          --opacity: 0.20321335482958874;
+          --drift: 24.202639339462472px;
+          width: 2px;
+          height: 2px;
+        "
+      ></div>
+      <div
+        class="particle"
+        style="
+          left: 18.5088%;
+          bottom: 20.9047%;
+          --dur: 13.260142298889212s;
+          --delay: 3.6199609464098943s;
+          --opacity: 0.20944420955289977;
+          --drift: 18.487193936897523px;
+          width: 2px;
+          height: 2px;
+        "
+      ></div>
+      <div
+        class="particle"
+        style="
+          left: 5.37679%;
+          bottom: 18.9862%;
+          --dur: 7.690240618984359s;
+          --delay: 0.29801798344316577s;
+          --opacity: 0.2252027873347424;
+          --drift: 21.99004834358289px;
+          width: 2px;
+          height: 2px;
+        "
+      ></div>
+      <div
+        class="particle"
+        style="
+          left: 21.8051%;
+          bottom: 14.7174%;
+          --dur: 12.175114702655826s;
+          --delay: 3.141006216557816s;
+          --opacity: 0.21029212322512875;
+          --drift: 25.44381290266318px;
+          width: 2px;
+          height: 2px;
+        "
+      ></div>
+      <div
+        class="particle"
+        style="
+          left: 68.0866%;
+          bottom: 24.7517%;
+          --dur: 11.56534639298776s;
+          --delay: 7.496254728649387s;
+          --opacity: 0.26568837573952886;
+          --drift: -17.78104344761284px;
+          width: 3px;
+          height: 2px;
+        "
+      ></div>
+      <div
+        class="particle"
+        style="
+          left: 54.2402%;
+          bottom: 3.93625%;
+          --dur: 14.055541848252322s;
+          --delay: 2.2841194699595064s;
+          --opacity: 0.3006672379953971;
+          --drift: -3.5830978757308785px;
+          width: 3px;
+          height: 2px;
+        "
+      ></div>
+      <div
+        class="particle"
+        style="
+          left: 57.9207%;
+          bottom: 15.8585%;
+          --dur: 12.632098293582871s;
+          --delay: 6.072449764740307s;
+          --opacity: 0.21299568891407916;
+          --drift: -26.887459944291543px;
+          width: 2px;
+          height: 2px;
+        "
+      ></div>
+      <div
+        class="particle"
+        style="
+          left: 21.0262%;
+          bottom: 6.76027%;
+          --dur: 14.185118058202889s;
+          --delay: 3.218216962676075s;
+          --opacity: 0.14797689853211785;
+          --drift: 22.049732538197983px;
+          width: 3px;
+          height: 3px;
+        "
+      ></div>
+    </div>
+
+    <!-- Preloader -->
+
+    <!-- ─── HERO ─── -->
+    <section id="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-pattern" style="transform: translateY(122.16px)"></div>
+
+      <!-- Corner ornaments SVG -->
+      <div class="hero-corner tl">
+        <svg
+          viewBox="0 0 180 180"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M10 170 L10 10 L170 10"
+            stroke="#B8952A"
+            stroke-width="1"
+          ></path>
+          <path
+            d="M25 155 L25 25 L155 25"
+            stroke="#B8952A"
+            stroke-width="0.5"
+            opacity="0.5"
+          ></path>
+          <circle cx="10" cy="10" r="3" fill="#B8952A"></circle>
+          <path
+            d="M40 10 Q60 10 60 30"
+            stroke="#B8952A"
+            stroke-width="0.5"
+            opacity="0.4"
+          ></path>
+          <path
+            d="M10 40 Q10 60 30 60"
+            stroke="#B8952A"
+            stroke-width="0.5"
+            opacity="0.4"
+          ></path>
+          <path
+            d="M70 10 L80 20 L90 10 L100 20 L110 10"
+            stroke="#B8952A"
+            stroke-width="0.5"
+            opacity="0.3"
+          ></path>
+          <path
+            d="M10 70 L20 80 L10 90 L20 100 L10 110"
+            stroke="#B8952A"
+            stroke-width="0.5"
+            opacity="0.3"
+          ></path>
+        </svg>
+      </div>
+      <div class="hero-corner tr">
+        <svg
+          viewBox="0 0 180 180"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M10 170 L10 10 L170 10"
+            stroke="#B8952A"
+            stroke-width="1"
+          ></path>
+          <path
+            d="M25 155 L25 25 L155 25"
+            stroke="#B8952A"
+            stroke-width="0.5"
+            opacity="0.5"
+          ></path>
+          <circle cx="10" cy="10" r="3" fill="#B8952A"></circle>
+          <path
+            d="M40 10 Q60 10 60 30"
+            stroke="#B8952A"
+            stroke-width="0.5"
+            opacity="0.4"
+          ></path>
+          <path
+            d="M10 40 Q10 60 30 60"
+            stroke="#B8952A"
+            stroke-width="0.5"
+            opacity="0.4"
+          ></path>
+        </svg>
+      </div>
+      <div class="hero-corner bl">
+        <svg
+          viewBox="0 0 180 180"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M10 170 L10 10 L170 10"
+            stroke="#B8952A"
+            stroke-width="1"
+          ></path>
+          <path
+            d="M25 155 L25 25 L155 25"
+            stroke="#B8952A"
+            stroke-width="0.5"
+            opacity="0.5"
+          ></path>
+          <circle cx="10" cy="10" r="3" fill="#B8952A"></circle>
+        </svg>
+      </div>
+      <div class="hero-corner br">
+        <svg
+          viewBox="0 0 180 180"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M10 170 L10 10 L170 10"
+            stroke="#B8952A"
+            stroke-width="1"
+          ></path>
+          <path
+            d="M25 155 L25 25 L155 25"
+            stroke="#B8952A"
+            stroke-width="0.5"
+            opacity="0.5"
+          ></path>
+          <circle cx="10" cy="10" r="3" fill="#B8952A"></circle>
+        </svg>
+      </div>
+
+      <div class="hero-content">
+        <div class="hero-bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+        <div class="hero-invite-text">
+          With the blessings of Allah, we joyfully invite you to
+        </div>
+        <h1 class="hero-names">
+          Munavvir
+          <span class="hero-ampersand">&amp;</span>
+          Hafeefa
+        </h1>
+        <div class="hero-divider ornament" style="max-width: 300px">
+          <div class="ornament-line"></div>
+          <div class="ornament-dot"></div>
+          <div class="ornament-diamond"></div>
+          <div class="ornament-dot"></div>
+          <div class="ornament-line right"></div>
+        </div>
+        <div class="hero-date-badge">
+          <span>Nikah Ceremony · 18th May 2026</span>
+        </div>
+      </div>
+
+      <div class="hero-scroll-hint">
+        <span>Scroll to explore</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- ─── COUPLE ─── -->
+    <section id="couple">
+      <div class="section-label reveal visible">The Blessed Union</div>
+      <h2 class="section-title reveal reveal-delay-1 visible">
+        Two Souls, One Journey
+      </h2>
+
+      <div class="couple-grid">
+        <div class="person reveal visible">
+          <div class="person-frame">
+            <div class="person-frame-ring"></div>
+            <div class="person-monogram">MM</div>
+          </div>
+          <div class="person-name">Muhammed Munavvir</div>
+          <div class="person-degree">B.Com Graduate</div>
+          <div class="person-degree">S/O Muhammed Ashraf</div>
+          <div
+            class="person-degree"
+            style="font-size: 0.9rem; margin-top: 0.3rem"
+          >
+            Thekkum Purathe House, Puthoor<br />PO Arakku Paramba
+          </div>
+        </div>
+
+        <div class="couple-divider reveal reveal-delay-2 visible">
+          <div
+            class="ornament"
+            style="
+              flex-direction: column;
+              height: 60px;
+              width: 1px;
+              background: linear-gradient(
+                to bottom,
+                transparent,
+                #b8952a,
+                transparent
+              );
+              margin: 0 auto;
+            "
+          ></div>
+          <div class="couple-and">&amp;</div>
+          <div
+            class="ornament"
+            style="
+              flex-direction: column;
+              height: 60px;
+              width: 1px;
+              background: linear-gradient(to bottom, #b8952a, transparent);
+              margin: 0 auto;
+            "
+          ></div>
+        </div>
+
+        <div class="person reveal reveal-delay-3 visible">
+          <div class="person-frame">
+            <div
+              class="person-frame-ring"
+              style="animation-direction: reverse"
+            ></div>
+            <div class="person-monogram bride">HH</div>
+          </div>
+          <div class="person-name">Hafeefa Harmin</div>
+          <div class="person-degree">B.Com Graduate</div>
+          <div class="person-degree">D/O Abdullah Basha</div>
+          <div
+            class="person-degree"
+            style="font-size: 0.9rem; margin-top: 0.3rem"
+          >
+            Ghani House<br />Pallikkunnu PO, Mannarkkad
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── COUNTDOWN ─── -->
+    <section id="countdown-section">
+      <div class="countdown-bg-orb orb1"></div>
+      <div class="countdown-bg-orb orb2"></div>
+
+      <div style="position: relative; z-index: 2">
+        <div class="section-label reveal visible">The Day Approaches</div>
+        <h2 class="section-title reveal reveal-delay-1 visible">
+          Counting Every Moment
+        </h2>
+        <div class="countdown-sub reveal reveal-delay-2 visible">
+          Until the blessed union of Munavvir &amp; Hafeefa
+        </div>
+
+        <div class="countdown-grid reveal reveal-delay-3 visible">
+          <div class="countdown-item">
+            <div class="countdown-box">
+              <div class="countdown-corner tl"></div>
+              <div class="countdown-corner tr"></div>
+              <div class="countdown-corner bl"></div>
+              <div class="countdown-corner br"></div>
+              <span class="countdown-number" id="cd-days">00</span>
+              <span class="countdown-label">Days</span>
+            </div>
+          </div>
+          <div class="countdown-item">
+            <div class="countdown-box">
+              <div class="countdown-corner tl"></div>
+              <div class="countdown-corner tr"></div>
+              <div class="countdown-corner bl"></div>
+              <div class="countdown-corner br"></div>
+              <span class="countdown-number" id="cd-hours">00</span>
+              <span class="countdown-label">Hours</span>
+            </div>
+          </div>
+          <div class="countdown-item">
+            <div class="countdown-box">
+              <div class="countdown-corner tl"></div>
+              <div class="countdown-corner tr"></div>
+              <div class="countdown-corner bl"></div>
+              <div class="countdown-corner br"></div>
+              <span class="countdown-number" id="cd-mins">00</span>
+              <span class="countdown-label">Minutes</span>
+            </div>
+          </div>
+          <div class="countdown-item">
+            <div class="countdown-box">
+              <div class="countdown-corner tl"></div>
+              <div class="countdown-corner tr"></div>
+              <div class="countdown-corner bl"></div>
+              <div class="countdown-corner br"></div>
+              <span class="countdown-number" id="cd-secs">00</span>
+              <span class="countdown-label">Seconds</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── ISLAMIC ─── -->
+    <section id="islamic">
+      <div class="section-label reveal visible">In the Name of Allah</div>
+      <h2 class="section-title reveal reveal-delay-1 visible">A Sacred Bond</h2>
+
+      <div class="hijri-date reveal reveal-delay-2 visible">
+        1 Dhul Hijjah, 1447 AH
+      </div>
+
+      <div
+        class="ornament reveal reveal-delay-2 visible"
+        style="max-width: 200px; margin: 1.5rem auto"
+      >
+        <div
+          class="ornament-line"
+          style="
+            background: linear-gradient(
+              90deg,
+              transparent,
+              rgba(212, 175, 90, 0.5)
+            );
+          "
+        ></div>
+        <div
+          class="ornament-diamond"
+          style="background: rgba(212, 175, 90, 0.7)"
+        ></div>
+        <div
+          class="ornament-line right"
+          style="
+            background: linear-gradient(
+              90deg,
+              rgba(212, 175, 90, 0.5),
+              transparent
+            );
+          "
+        ></div>
+      </div>
+
+      <div class="ayah-container reveal reveal-delay-3 visible">
+        <p class="ayah-text">
+          "And of His signs is that He created for you from yourselves mates
+          that you may find tranquility in them; and He placed between you
+          affection and mercy. Indeed in that are signs for a people who give
+          thought."
+        </p>
+        <div class="ayah-ref">Surah Ar-Rum · 30:21</div>
+      </div>
+    </section>
+
+    <!-- ─── DETAILS ─── -->
+    <section id="details">
+      <div class="section-label reveal visible">Event Details</div>
+      <h2 class="section-title reveal reveal-delay-1 visible">
+        You Are Warmly Invited
+      </h2>
+
+      <div class="details-grid">
+        <div class="detail-card reveal reveal-delay-1 visible">
+          <div class="detail-type">Nikah Ceremony</div>
+          <div class="detail-title">Badriyya Masjid</div>
+          <div class="detail-info">
+            <strong>Date:</strong> Monday, 18th May 2026<br />
+            <strong>Time:</strong> 10:00 AM onwards<br />
+            <strong>Venue:</strong> Badriyya Masjid<br />
+            Puthur, Alanallur<br />
+            Kerala, India
+          </div>
+          <a
+            class="detail-link"
+            href="https://maps.app.goo.gl/F7ouAjzUdRjUJD9H8"
+            target="_blank"
+            rel="noopener"
+          >
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+            >
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            Open in Maps
+          </a>
+        </div>
+
+        <div class="detail-card reveal reveal-delay-2 visible">
+          <div class="detail-type">Reception</div>
+          <div class="detail-title">Bride's Residence</div>
+          <div class="detail-info">
+            <strong>Date:</strong> Monday, 18th May 2026<br />
+            <strong>Time:</strong> After 4:00 PM<br />
+            <strong>Venue:</strong> Bride's Residence<br />
+            Pallikkunnu, Mannarkkad<br />
+            Kerala, India
+          </div>
+          <a
+            class="detail-link"
+            href="https://maps.app.goo.gl/2e4wwUiYcUeyrd8cA"
+            target="_blank"
+            rel="noopener"
+          >
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+            >
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            Open in Maps
+          </a>
+        </div>
+
+        <div
+          class="detail-card reveal reveal-delay-3 visible"
+          style="grid-column: span 2"
+        >
+          <div class="detail-type">Programme</div>
+          <div style="display: flex; gap: 3rem; flex-wrap: wrap">
+            <div>
+              <div class="detail-title">Morning · Nikah</div>
+              <div class="detail-info">
+                10:00 AM — Nikah ceremony at Badriyya Masjid, Puthur, Alanallur,
+                Kerala. The sacred rites will be conducted in accordance with
+                Islamic tradition.
+              </div>
+            </div>
+            <div>
+              <div class="detail-title">Evening · Reception</div>
+              <div class="detail-info">
+                After 4:00 PM — Celebration at the bride's residence in
+                Pallikkunnu, Mannarkkad. Join us for a joyful gathering of
+                family and friends.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── GALLERY / DECORATIVE MOSAIC ─── -->
+    <section id="gallery">
+      <div class="section-label">A Celebration of Love</div>
+      <h2 class="section-title">Moments to Remember</h2>
+
+      <div class="mosaic">
+        <!-- Item 1: Tall left -->
+        <div class="mosaic-item reveal visible">
+          <div class="mosaic-inner">
+            <svg
+              width="100%"
+              height="100%"
+              viewBox="0 0 200 440"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <defs>
+                <radialGradient id="g1" cx="50%" cy="40%">
+                  <stop
+                    offset="0%"
+                    stop-color="#B8952A"
+                    stop-opacity="0.15"
+                  ></stop>
+                  <stop
+                    offset="100%"
+                    stop-color="#1A1209"
+                    stop-opacity="0"
+                  ></stop>
+                </radialGradient>
+              </defs>
+              <rect width="200" height="440" fill="url(#g1)"></rect>
+              <g
+                transform="translate(100,220)"
+                fill="none"
+                stroke="#B8952A"
+                stroke-width="0.8"
+                opacity="0.5"
+              >
+                <polygon
+                  points="0,-80 69,-40 69,40 0,80 -69,40 -69,-40"
+                ></polygon>
+                <polygon
+                  points="0,-55 48,-27 48,27 0,55 -48,27 -48,-27"
+                ></polygon>
+                <polygon
+                  points="0,-30 26,-15 26,15 0,30 -26,15 -26,-15"
+                ></polygon>
+                <circle
+                  cx="0"
+                  cy="0"
+                  r="8"
+                  fill="#B8952A"
+                  opacity="0.4"
+                ></circle>
+                <line x1="0" y1="-80" x2="0" y2="-100"></line>
+                <line x1="0" y1="80" x2="0" y2="100"></line>
+                <circle
+                  cx="0"
+                  cy="-100"
+                  r="3"
+                  fill="#B8952A"
+                  opacity="0.5"
+                ></circle>
+                <circle
+                  cx="0"
+                  cy="100"
+                  r="3"
+                  fill="#B8952A"
+                  opacity="0.5"
+                ></circle>
+                <!-- Arabic star pattern -->
+                <g opacity="0.3">
+                  <line x1="-30" y1="-130" x2="30" y2="-130"></line>
+                  <line x1="-30" y1="130" x2="30" y2="130"></line>
+                </g>
+              </g>
+              <!-- Floating text -->
+              <text
+                x="100"
+                y="390"
+                text-anchor="middle"
+                fill="#B8952A"
+                opacity="0.3"
+                font-family="Cinzel"
+                font-size="10"
+                letter-spacing="3"
+              >
+                MUNAVVIR
+              </text>
+              <text
+                x="100"
+                y="50"
+                text-anchor="middle"
+                fill="#B8952A"
+                opacity="0.3"
+                font-family="Cinzel"
+                font-size="10"
+                letter-spacing="3"
+              >
+                HAFEEFA
+              </text>
+            </svg>
+            <div class="mosaic-caption">Blessed Union · 18 May 2026</div>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="mosaic-item reveal reveal-delay-1 visible">
+          <div class="mosaic-inner">
+            <svg
+              width="100%"
+              height="100%"
+              viewBox="0 0 300 220"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <defs>
+                <radialGradient id="g2" cx="50%" cy="50%">
+                  <stop
+                    offset="0%"
+                    stop-color="#2D4A3E"
+                    stop-opacity="0.3"
+                  ></stop>
+                  <stop
+                    offset="100%"
+                    stop-color="#1A1209"
+                    stop-opacity="0"
+                  ></stop>
+                </radialGradient>
+              </defs>
+              <rect width="300" height="220" fill="url(#g2)"></rect>
+              <g
+                transform="translate(150,110)"
+                fill="none"
+                stroke="#5A9F8A"
+                stroke-width="0.7"
+                opacity="0.5"
+              >
+                <circle r="60"></circle>
+                <circle r="45"></circle>
+                <circle r="30"></circle>
+                <circle r="15"></circle>
+                <!-- 8-point star -->
+                <polygon
+                  points="0,-55 14,-14 55,0 14,14 0,55 -14,14 -55,0 -14,-14"
+                  opacity="0.3"
+                ></polygon>
+              </g>
+              <text
+                x="150"
+                y="118"
+                text-anchor="middle"
+                fill="#5A9F8A"
+                opacity="0.5"
+                font-family="Cormorant Garamond"
+                font-style="italic"
+                font-size="14"
+              >
+                Puthur · Alanallur
+              </text>
+            </svg>
+            <div class="mosaic-caption">Nikah · Badriyya Masjid</div>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="mosaic-item reveal reveal-delay-2 visible">
+          <div class="mosaic-inner">
+            <svg
+              width="100%"
+              height="100%"
+              viewBox="0 0 300 220"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <defs>
+                <radialGradient id="g3" cx="50%" cy="50%">
+                  <stop
+                    offset="0%"
+                    stop-color="#7a5c4a"
+                    stop-opacity="0.25"
+                  ></stop>
+                  <stop
+                    offset="100%"
+                    stop-color="#1A1209"
+                    stop-opacity="0"
+                  ></stop>
+                </radialGradient>
+              </defs>
+              <rect width="300" height="220" fill="url(#g3)"></rect>
+              <!-- Ornate arch shape -->
+              <path
+                d="M80,180 L80,100 Q80,60 150,60 Q220,60 220,100 L220,180 Z"
+                fill="none"
+                stroke="#B8952A"
+                stroke-width="0.8"
+                opacity="0.35"
+              ></path>
+              <path
+                d="M95,180 L95,108 Q95,75 150,75 Q205,75 205,108 L205,180 Z"
+                fill="none"
+                stroke="#B8952A"
+                stroke-width="0.4"
+                opacity="0.25"
+              ></path>
+              <text
+                x="150"
+                y="140"
+                text-anchor="middle"
+                fill="#B8952A"
+                opacity="0.5"
+                font-family="Cinzel"
+                font-size="13"
+                letter-spacing="4"
+              >
+                NIKAH
+              </text>
+              <text
+                x="150"
+                y="160"
+                text-anchor="middle"
+                fill="#D4AF5A"
+                opacity="0.3"
+                font-family="Cormorant Garamond"
+                font-style="italic"
+                font-size="11"
+              >
+                10:00 AM
+              </text>
+            </svg>
+            <div class="mosaic-caption">Morning Ceremony · 10 AM</div>
+          </div>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="mosaic-item reveal reveal-delay-3 visible">
+          <div class="mosaic-inner">
+            <svg
+              width="100%"
+              height="100%"
+              viewBox="0 0 300 220"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <defs>
+                <radialGradient id="g4" cx="50%" cy="50%">
+                  <stop
+                    offset="0%"
+                    stop-color="#B8952A"
+                    stop-opacity="0.12"
+                  ></stop>
+                  <stop
+                    offset="100%"
+                    stop-color="#1A1209"
+                    stop-opacity="0"
+                  ></stop>
+                </radialGradient>
+              </defs>
+              <rect width="300" height="220" fill="url(#g4)"></rect>
+              <!-- Interlocking rings -->
+              <g
+                transform="translate(150,110)"
+                fill="none"
+                stroke="#B8952A"
+                stroke-width="1"
+                opacity="0.45"
+              >
+                <circle cx="-25" cy="0" r="40"></circle>
+                <circle cx="25" cy="0" r="40"></circle>
+                <circle cx="-25" cy="0" r="28" opacity="0.4"></circle>
+                <circle cx="25" cy="0" r="28" opacity="0.4"></circle>
+              </g>
+              <text
+                x="150"
+                y="185"
+                text-anchor="middle"
+                fill="#B8952A"
+                opacity="0.4"
+                font-family="Cormorant Garamond"
+                font-style="italic"
+                font-size="12"
+              >
+                Together Always
+              </text>
+            </svg>
+            <div class="mosaic-caption">Forever Bound · Kerala</div>
+          </div>
+        </div>
+
+        <!-- Item 5 -->
+        <div class="mosaic-item reveal reveal-delay-2 visible">
+          <div class="mosaic-inner">
+            <svg
+              width="100%"
+              height="100%"
+              viewBox="0 0 300 220"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <defs>
+                <radialGradient id="g5" cx="30%" cy="70%">
+                  <stop
+                    offset="0%"
+                    stop-color="#2D4A3E"
+                    stop-opacity="0.2"
+                  ></stop>
+                  <stop
+                    offset="100%"
+                    stop-color="#1A1209"
+                    stop-opacity="0"
+                  ></stop>
+                </radialGradient>
+              </defs>
+              <rect width="300" height="220" fill="url(#g5)"></rect>
+              <!-- Mandala-style decoration -->
+              <g transform="translate(150,110)">
+                <g
+                  fill="none"
+                  stroke="#B8952A"
+                  stroke-width="0.6"
+                  opacity="0.4"
+                >
+                  <circle r="70"></circle>
+                  <circle r="50"></circle>
+                  <circle r="35"></circle>
+                  <!-- petals -->
+                  <g>
+                    <ellipse rx="15" ry="40" transform="rotate(0)"></ellipse>
+                    <ellipse rx="15" ry="40" transform="rotate(45)"></ellipse>
+                    <ellipse rx="15" ry="40" transform="rotate(90)"></ellipse>
+                    <ellipse rx="15" ry="40" transform="rotate(135)"></ellipse>
+                  </g>
+                </g>
+                <text
+                  text-anchor="middle"
+                  dy="5"
+                  fill="#B8952A"
+                  opacity="0.5"
+                  font-family="Cinzel"
+                  font-size="9"
+                  letter-spacing="2"
+                >
+                  RECEPTION
+                </text>
+              </g>
+              <text
+                x="150"
+                y="195"
+                text-anchor="middle"
+                fill="#B8952A"
+                opacity="0.3"
+                font-family="Cormorant Garamond"
+                font-style="italic"
+                font-size="11"
+              >
+                After 4:00 PM
+              </text>
+            </svg>
+            <div class="mosaic-caption">Evening Reception · Mannarkkad</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── INVITATION CARD ─── -->
+    <section id="invitation">
+      <div class="section-label reveal visible">From Our Family to Yours</div>
+      <h2
+        class="section-title reveal reveal-delay-1 visible"
+        style="color: var(--ink)"
+      >
+        With Love &amp; Grace
+      </h2>
+
+      <div class="invitation-card reveal reveal-delay-2 visible">
+        <!-- Top ornament -->
+        <div class="ornament" style="margin-bottom: 2rem">
+          <div class="ornament-line"></div>
+          <div class="ornament-dot"></div>
+          <div class="ornament-diamond"></div>
+          <div class="ornament-dot"></div>
+          <div class="ornament-line right"></div>
+        </div>
+
+        <p class="invitation-text">
+          With hearts full of joy and gratitude to Allah, we invite you to share
+          in the blessed occasion of the Nikah of our beloved ones. Your
+          presence, prayers, and blessings mean the world to us on this
+          momentous day.
+        </p>
+
+        <div class="ornament" style="margin: 1.5rem auto; max-width: 200px">
+          <div class="ornament-line"></div>
+          <div class="ornament-diamond"></div>
+          <div class="ornament-line right"></div>
+        </div>
+
+        <p class="invitation-text" style="font-size: 1rem">
+          This invitation is extended with warmth and sincerity on behalf of
+        </p>
+
+        <div class="invitation-family">
+          Family &amp; Friends of Munavvir and Hafeefa
+        </div>
+
+        <div class="ornament" style="margin: 1.5rem auto; max-width: 200px">
+          <div class="ornament-line"></div>
+          <div class="ornament-diamond"></div>
+          <div class="ornament-line right"></div>
+        </div>
+
+        <p class="invitation-text" style="font-size: 1rem; margin-top: 0">
+          With loving blessings from
+        </p>
+        <div
+          style="
+            font-family: var(--font-display);
+            font-size: 0.95rem;
+            color: var(--gold);
+            letter-spacing: 0.08em;
+            line-height: 2.2;
+            margin-top: 0.5rem;
+          "
+        >
+          Muhammed Abrar &nbsp;·&nbsp; Muhammed Muzammil
+        </div>
+
+        <!-- Bottom ornament -->
+        <div class="ornament" style="margin-top: 2rem">
+          <div class="ornament-line"></div>
+          <div class="ornament-dot"></div>
+          <div class="ornament-diamond"></div>
+          <div class="ornament-dot"></div>
+          <div class="ornament-line right"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── FOOTER ─── -->
+    <footer>
+      <div class="footer-names">Munavvir &amp; Hafeefa</div>
+      <div class="footer-date">
+        18th May 2026 · 1 Dhul Hijjah 1447 AH · Kerala, India
+      </div>
+      <div class="footer-divider"></div>
+      <div class="footer-wish">
+        May Allah bless this union with love, mercy, and endless happiness ·
+        آمين
+      </div>
+    </footer>
+
+    <script>
+      // ── CURSOR ──
+      const cursor = document.getElementById("cursor");
+      const cursorRing = document.getElementById("cursorRing");
+      let mx = 0,
+        my = 0,
+        rx = 0,
+        ry = 0;
+      document.addEventListener("mousemove", (e) => {
+        mx = e.clientX;
+        my = e.clientY;
+        cursor.style.left = mx + "px";
+        cursor.style.top = my + "px";
+      });
+      function animateCursor() {
+        rx += (mx - rx) * 0.12;
+        ry += (my - ry) * 0.12;
+        cursorRing.style.left = rx + "px";
+        cursorRing.style.top = ry + "px";
+        requestAnimationFrame(animateCursor);
+      }
+      animateCursor();
+      document.querySelectorAll("a, button").forEach((el) => {
+        el.addEventListener("mouseenter", () => {
+          cursorRing.style.transform = "translate(-50%,-50%) scale(1.5)";
+          cursor.style.opacity = "0.5";
+        });
+        el.addEventListener("mouseleave", () => {
+          cursorRing.style.transform = "translate(-50%,-50%) scale(1)";
+          cursor.style.opacity = "1";
+        });
+      });
+
+      // ── PARTICLES ──
+      const particleContainer = document.getElementById("particles");
+      for (let i = 0; i < 30; i++) {
+        const p = document.createElement("div");
+        p.className = "particle";
+        p.style.cssText = `
+      left: ${Math.random() * 100}%;
+      bottom: ${Math.random() * 30}%;
+      --dur: ${6 + Math.random() * 10}s;
+      --delay: ${Math.random() * 8}s;
+      --opacity: ${0.1 + Math.random() * 0.25};
+      --drift: ${(Math.random() - 0.5) * 60}px;
+      width: ${Math.random() < 0.3 ? 3 : 2}px;
+      height: ${Math.random() < 0.3 ? 3 : 2}px;
+    `;
+        particleContainer.appendChild(p);
+      }
+
+      // ── PRELOADER ──
+      window.addEventListener("load", () => {
+        setTimeout(() => {
+          document.getElementById("preloader").classList.add("preloader-exit");
+          setTimeout(() => document.getElementById("preloader").remove(), 800);
+        }, 2600);
+      });
+
+      // ── COUNTDOWN ──
+      function pad(n) {
+        return String(n).padStart(2, "0");
+      }
+      function updateCountdown() {
+        const target = new Date("2026-05-18T10:00:00+05:30").getTime();
+        const now = Date.now();
+        const diff = target - now;
+        if (diff <= 0) {
+          document.getElementById("cd-days").textContent = "00";
+          document.getElementById("cd-hours").textContent = "00";
+          document.getElementById("cd-mins").textContent = "00";
+          document.getElementById("cd-secs").textContent = "00";
+          return;
+        }
+        const days = Math.floor(diff / 86400000);
+        const hours = Math.floor((diff % 86400000) / 3600000);
+        const mins = Math.floor((diff % 3600000) / 60000);
+        const secs = Math.floor((diff % 60000) / 1000);
+        document.getElementById("cd-days").textContent = pad(days);
+        document.getElementById("cd-hours").textContent = pad(hours);
+        document.getElementById("cd-mins").textContent = pad(mins);
+        document.getElementById("cd-secs").textContent = pad(secs);
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // ── SCROLL REVEAL ──
+      const revealEls = document.querySelectorAll(".reveal");
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("visible");
+            }
+          });
+        },
+        { threshold: 0.12 },
+      );
+      revealEls.forEach((el) => io.observe(el));
+
+      // ── PARALLAX HERO PATTERN ──
+      const heroPattern = document.querySelector(".hero-pattern");
+      window.addEventListener("scroll", () => {
+        const y = window.scrollY;
+        if (heroPattern)
+          heroPattern.style.transform = `translateY(${y * 0.3}px)`;
+      });
+    </script>
+  </body>
+</html>

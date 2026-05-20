@@ -1,0 +1,54 @@
+.couple-section {
+  padding: var(--section-padding) 0;
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: center;
+
+  gap: 40px;
+}
+
+.person-card {
+  text-align: center;
+}
+
+.person-image {
+  width: 300px;
+  height: 300px;
+
+  margin: auto;
+  margin-bottom: 30px;
+
+  border-radius: 50%;
+  overflow: hidden;
+
+  box-shadow: var(--shadow);
+}
+
+.person-image img {
+  height: 100%;
+  object-fit: cover;
+}
+
+.person-card h2 {
+  font-size: 4rem;
+  margin-bottom: 10px;
+}
+
+.couple-symbol {
+  font-size: 5rem;
+  text-align: center;
+
+  color: var(--primary-color);
+}
+
+@media (max-width: 768px) {
+  .couple-section {
+    grid-template-columns: 1fr;
+  }
+
+  .person-image {
+    width: 220px;
+    height: 220px;
+  }
+}
